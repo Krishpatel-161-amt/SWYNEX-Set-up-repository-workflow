@@ -1,0 +1,66 @@
+name: Pipeline Validation
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+      - "release/*"
+  push:
+    branches:
+      - develop
+      - main
+      - "release/*"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Check Python syntax
+        run: python -m py_compile scripts/validate_pipeline.py
+
+      - name: T01 - Validate normal CSV input and JSON parity (expect exit 0)
+        run: |
+          python scripts/validate_pipeline.py \
+            --input data/raw/practice-data.csv \
+            --compare data/raw/mock-input.json
+
+      - name: T02 & T03 - Verify missing, empty, and constraint violations fail (expect exit 1)
+        shell: bash
+        run: |
+          run_expect_exit() {
+            local expected="$1"
+            shift
+            local actual=0
+            "$@" || actual=$?
+            echo "Expected exit code: ${expected} | Actual exit code: ${actual}"
+            if [ "${actual}" -ne "${expected}" ]; then
+              echo "::error::Expected exit code ${expected} but got ${actual} for: $*"
+              exit 1
+            fi
+          }
+
+          echo "--- T02a: missing values ---"
+          run_expect_exit 1 python scripts/validate_pipeline.py --input data/synthetic_tests/t02-missing-values.csv
+
+          echo "--- T02b: empty input ---"
+          run_expect_exit 1 python scripts/validate_pipeline.py --input data/synthetic_tests/t02-empty-input.csv
+
+          echo "--- T03: constraint violations ---"
+          run_expect_exit 1 python scripts/validate_pipeline.py --input data/synthetic_tests/t03-constraint-violation.csv
+
+      - name: Verify raw supplied inputs remain unmodified
+        run: git diff --exit-code -- data/raw/
