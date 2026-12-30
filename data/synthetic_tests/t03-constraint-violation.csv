@@ -1,0 +1,7 @@
+run_id,stage,status,duration_seconds,version
+RUN-9101,processing,open,-15,Version 1
+RUN-9102,shipped,archived,22,Version 2
+RUN-9103,cancelled,pending,30,Version 3
+RUN-9104,complete,closed,45,v4
+9105,received,open,12,Version 1
+RUN-9101,received,open,10,Version 1
