@@ -1,0 +1,27 @@
+{
+  "generated_at_utc": "2027-01-02T05:12:27+00:00",
+  "input_file": "data/synthetic_tests/t02-empty-input.csv",
+  "input_format": "csv",
+  "input_mutated": false,
+  "status": "FAIL",
+  "exit_code": 1,
+  "summary": {
+    "total_records": 0,
+    "valid_records": 0,
+    "invalid_records": 0,
+    "error_count": 1,
+    "warning_count": 0,
+    "duration_seconds_stats": null
+  },
+  "parity_check": null,
+  "issues": [
+    {
+      "row": null,
+      "run_id": null,
+      "field": null,
+      "code": "EMPTY_FILE",
+      "message": "Input file data/synthetic_tests/t02-empty-input.csv is empty."
+    }
+  ],
+  "warnings": []
+}

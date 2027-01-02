@@ -1,0 +1,32 @@
+{
+  "generated_at_utc": "2027-01-02T05:12:25+00:00",
+  "input_file": "data/raw/practice-data.csv",
+  "input_format": "csv",
+  "input_mutated": false,
+  "status": "PASS",
+  "exit_code": 0,
+  "summary": {
+    "total_records": 24,
+    "valid_records": 24,
+    "invalid_records": 0,
+    "error_count": 0,
+    "warning_count": 0,
+    "duration_seconds_stats": {
+      "count": 24,
+      "min_seconds": 6.0,
+      "max_seconds": 94.0,
+      "mean_seconds": 58.25,
+      "median_seconds": 52.0,
+      "stdev_seconds": 24.99
+    }
+  },
+  "parity_check": {
+    "compared_with": "data/raw/mock-input.json",
+    "matched": true,
+    "primary_count": 24,
+    "compare_count": 24,
+    "mismatch_count": 0
+  },
+  "issues": [],
+  "warnings": []
+}

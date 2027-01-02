@@ -1,0 +1,48 @@
+{
+  "generated_at_utc": "2027-01-02T05:12:27+00:00",
+  "input_file": "data/synthetic_tests/t02-missing-values.csv",
+  "input_format": "csv",
+  "input_mutated": false,
+  "status": "FAIL",
+  "exit_code": 1,
+  "summary": {
+    "total_records": 3,
+    "valid_records": 0,
+    "invalid_records": 3,
+    "error_count": 3,
+    "warning_count": 0,
+    "duration_seconds_stats": {
+      "count": 2,
+      "min_seconds": 25.0,
+      "max_seconds": 40.0,
+      "mean_seconds": 32.5,
+      "median_seconds": 32.5,
+      "stdev_seconds": 10.61
+    }
+  },
+  "parity_check": null,
+  "issues": [
+    {
+      "row": 2,
+      "run_id": "RUN-9001",
+      "field": "duration_seconds",
+      "code": "MISSING_VALUE",
+      "message": "duration_seconds is missing or blank."
+    },
+    {
+      "row": 3,
+      "run_id": "RUN-9002",
+      "field": "stage",
+      "code": "MISSING_VALUE",
+      "message": "stage is missing or blank."
+    },
+    {
+      "row": 4,
+      "run_id": null,
+      "field": "run_id",
+      "code": "MISSING_VALUE",
+      "message": "run_id is missing or blank."
+    }
+  ],
+  "warnings": []
+}
